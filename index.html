@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10152a">
+  <meta name="apple-mobile-web-app-title" content="Orbit & Ink">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A playful, interactive Spirograph-inspired drawing studio.">
+  <title>Orbit & Ink — Spirograph Studio</title>
+  <link rel="icon" href="favicon.ico?v=20260713-3" sizes="16x16 32x32 48x48 256x256" type="image/x-icon">
+  <link rel="icon" href="icon-192.png?v=20260713-3" sizes="192x192" type="image/png">
+  <link rel="shortcut icon" href="shortcut-icon.ico?v=20260713-3" sizes="256x256" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=20260713-5">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Orbit and Ink home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>ORBIT <em>&</em> INK</b><small>Spirograph studio</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="status" id="status"><i></i><span>Drawing</span></span>
+        <button class="icon-button" id="saveButton" type="button" title="Save the complete drawing as PNG" aria-label="Save the complete drawing as PNG">
+          <span aria-hidden="true">↓</span><span class="desktop-label">Save PNG</span>
+        </button>
+        <button class="icon-button" id="panelButton" type="button" aria-label="Show drawing controls" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span class="desktop-label">Controls</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="control-panel" id="controlPanel" aria-label="Drawing controls">
+      <div class="panel-heading">
+        <div><span class="eyebrow">Drawing setup</span><h1>Make it yours</h1></div>
+        <button class="panel-close" id="panelClose" type="button" aria-label="Close drawing controls">×</button>
+      </div>
+
+      <section class="control-section">
+        <div class="section-label"><span>01</span><h2>Drawing gear</h2></div>
+        <div class="gear-picker" id="gearPicker" role="radiogroup" aria-label="Drawing gear shape">
+          <button class="gear-option active" type="button" role="radio" aria-checked="true" data-gear="classic"><span class="gear-preview classic"></span><b>Classic</b><small>43-turn weave</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="petal"><span class="gear-preview petal"></span><b>Petal</b><small>9-turn bloom</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="orbit"><span class="gear-preview orbit"></span><b>Orbit</b><small>29-turn weave</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="ribbon"><span class="gear-preview ribbon"></span><b>Ribbon</b><small>23-turn weave</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="triangle"><span class="gear-preview triangle"></span><b>Triangle</b><small>17-turn weave</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="star"><span class="gear-preview star"></span><b>Star</b><small>37-turn weave</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="clover"><span class="gear-preview clover"></span><b>Clover</b><small>19-turn bloom</small></button>
+          <button class="gear-option" type="button" role="radio" aria-checked="false" data-gear="hexagon"><span class="gear-preview hexagon"></span><b>Hexagon</b><small>33-turn weave</small></button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-label"><span>02</span><h2>Outside gear radius</h2><output id="radiusOutput">245 px</output></div>
+        <input id="radiusInput" type="range" min="100" max="380" value="245" step="5">
+        <div class="range-labels"><span>Smaller ring</span><span>Larger ring</span></div>
+        <div class="gear-scale-note" id="gearScaleNote"><i></i><span>Drawing gear at normal size</span></div>
+        <label class="radius-mode-toggle" for="keepCenterInput">
+          <span><b>Keep center fixed</b><small>For gear, radius and pen hole changes</small></span>
+          <input id="keepCenterInput" type="checkbox" checked>
+          <i aria-hidden="true"></i>
+        </label>
+      </section>
+
+      <section class="control-section">
+        <div class="section-label"><span>03</span><h2>Pen hole</h2><output id="holeOutput">Hole 7</output></div>
+        <div class="hole-control">
+          <input id="holeInput" type="range" min="1" max="12" value="7" step="1" aria-label="Pen hole">
+          <div class="range-labels"><span>Center</span><span>Edge</span></div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-label"><span>04</span><h2>Ink</h2></div>
+        <div class="ink-row">
+          <label class="color-well" title="Choose any pen color"><input id="colorInput" type="color" value="#ff4f9a"><span></span></label>
+          <div class="swatches" id="swatches" aria-label="Pen color presets">
+            <button type="button" class="swatch active" style="--swatch:#ff4f9a" data-color="#ff4f9a" aria-label="Pink"></button>
+            <button type="button" class="swatch" style="--swatch:#6c5cff" data-color="#6c5cff" aria-label="Violet"></button>
+            <button type="button" class="swatch" style="--swatch:#00c2d8" data-color="#00c2d8" aria-label="Cyan"></button>
+            <button type="button" class="swatch" style="--swatch:#ff9f1c" data-color="#ff9f1c" aria-label="Orange"></button>
+            <button type="button" class="swatch" style="--swatch:#151a2f" data-color="#151a2f" aria-label="Midnight"></button>
+            <button type="button" class="swatch" style="--swatch:#1b9a62" data-color="#1b9a62" aria-label="Green"></button>
+            <button type="button" class="swatch" style="--swatch:#981f3d" data-color="#981f3d" aria-label="Deep red"></button>
+            <button type="button" class="swatch" style="--swatch:#24457a" data-color="#24457a" aria-label="Navy blue"></button>
+          </div>
+        </div>
+        <label class="rainbow-toggle" for="rainbowInput">
+          <span><b>Rainbow ink</b><small>Flow slowly through the spectrum</small></span>
+          <input id="rainbowInput" type="checkbox">
+          <i aria-hidden="true"></i>
+        </label>
+        <div class="slider-row"><label for="widthInput">Line weight</label><output id="widthOutput">2.0 px</output></div>
+        <input id="widthInput" type="range" min="0.5" max="8" value="2" step="0.5">
+      </section>
+
+      <section class="control-section speed-section">
+        <div class="section-label"><span>05</span><h2>Drawing speed</h2><output id="speedOutput">1.0×</output></div>
+        <input id="speedInput" type="range" min="0.25" max="5" value="1" step="0.25">
+        <div class="range-labels"><span>Slow & steady</span><span>Full tilt</span></div>
+        <div class="completion-readout" aria-live="polite"><span>Full pattern</span><b id="completionInfo">43 revolutions</b></div>
+        <label class="completion-toggle" for="stopCompleteInput">
+          <span><b>Stop when complete</b><small>Pause after one full closed pattern</small></span>
+          <input id="stopCompleteInput" type="checkbox" checked>
+          <i aria-hidden="true"></i>
+        </label>
+      </section>
+
+      <div class="panel-actions">
+        <button class="primary-button" id="playButton" type="button"><span class="button-icon" aria-hidden="true">Ⅱ</span><span class="button-text">Pause</span></button>
+        <button class="secondary-button" id="restartButton" type="button"><span aria-hidden="true">↻</span> Restart</button>
+      </div>
+    </aside>
+
+    <section class="studio" id="studio" aria-label="Spirograph drawing canvas">
+      <canvas id="drawingCanvas"></canvas>
+      <canvas id="gearCanvas"></canvas>
+      <div class="canvas-copy" id="canvasCopy">
+        <span class="eyebrow">Your canvas</span>
+        <p>Pause to move the ring or change gears.<br>Turn off “Keep center fixed” to keep the pen connected.</p>
+      </div>
+      <div class="drag-hint" id="dragHint"><span>✥</span> Pause to move · pan · pinch or wheel to zoom</div>
+      <div class="mobile-controls">
+        <button id="mobilePlayButton" type="button" aria-label="Pause drawing">Ⅱ</button>
+        <button id="mobileRestartButton" type="button" aria-label="Restart drawing">↻</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js?v=20261226-1"></script>
+</body>
+</html>
