@@ -1,5 +1,9 @@
 # Orbit & Ink
 
+## [Try the Live Demo](https://daneweintraub.github.io/spirograph/)
+
+Open the studio on your phone or computer. No download or sign-in required.
+
 Draw layered geometric patterns with eight rolling gears, then save the finished artwork as a PNG. Everything runs in your browser, even offline.
 
 **[Download Orbit & Ink 1.0.1 (ZIP)](https://github.com/DaneWeintraub/spirograph/releases/download/v1.0.1/Orbit-and-Ink-1.0.1.zip)** · [SHA-256 checksum](https://github.com/DaneWeintraub/spirograph/releases/download/v1.0.1/Orbit-and-Ink-1.0.1.zip.sha256)
@@ -23,6 +27,8 @@ Right-click **Create Desktop Shortcut.ps1** in the extracted folder and choose *
 For updates, extract the new ZIP to a fresh folder and open the new copy. Recreate the shortcut if you moved the app. To remove it, delete the extracted folder, any shortcuts you created and the optional icon folder. Keep your exported images.
 
 ## Source and hosting
+
+GitHub Pages serves the root of the `main` branch. A push to that branch automatically updates the demo. The app uses relative paths, local fonts and browser canvas APIs. Drawing and PNG export happen in your browser. The app never uploads your artwork.
 
 The source runs directly without a build step. Open `index.html` or serve the static files over HTTPS for mobile browsers. Home Screen installation depends on browser support and hosting. The included `web.config` is optional for IIS.
 
